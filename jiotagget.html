@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Share Location via WhatsApp</title>
+  <script>
+    function getLocationAndSend() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(position) {
+          var lat = position.coords.latitude;
+          var lon = position.coords.longitude;
+          var mapsUrl = `https://maps.google.com/?q=${lat},${lon}`;
+          var whatsappMessage = encodeURIComponent(`My current location: ${mapsUrl}`);
+          // You can specify a phone number here: https://wa.me/9930686662?text=<text>
+          // Or keep it blank to let the user manually select
+          var waUrl = `https://wa.me/?text=${whatsappMessage}`;
+          window.open(waUrl, '_blank');
+        }, function(error) {
+          alert('Error retrieving location: ' + error.message);
+        });
+      } else {
+        alert("Geolocation is not supported by this browser.");
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Share Your GPS Location to WhatsApp</h2>
+  <button onclick="getLocationAndSend()">Send Location to WhatsApp</button>
+</body>
+</html>
